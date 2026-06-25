@@ -13,9 +13,8 @@
         --line: #d8e2df;
         --teal: #0f766e;
         --teal-dark: #115e59;
-        --blue: #2563eb;
         --amber: #b45309;
-        --green: #15803d;
+        --green-soft: #eef7f4;
         font-family:
           Inter,
           ui-sans-serif,
@@ -41,31 +40,27 @@
         color: inherit;
       }
 
+      button {
+        font: inherit;
+      }
+
       .page {
         width: min(1120px, calc(100% - 32px));
         margin: 0 auto;
         padding: 28px 0 44px;
       }
 
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-        gap: 22px;
-        align-items: stretch;
-        margin-bottom: 22px;
-      }
-
-      .heroMain,
-      .panel,
+      .hero,
       .step,
-      .docLink {
+      .docLink,
+      .callout {
         border: 1px solid var(--line);
         border-radius: 8px;
         background: var(--surface);
       }
 
-      .heroMain {
-        padding: 28px;
+      .hero {
+        padding: 30px;
       }
 
       .eyebrow {
@@ -77,28 +72,34 @@
       }
 
       h1 {
+        max-width: 850px;
         margin: 0;
-        max-width: 760px;
         font-size: clamp(30px, 5vw, 52px);
-        line-height: 1.03;
+        line-height: 1.04;
       }
 
       .lead {
-        max-width: 720px;
+        max-width: 780px;
         margin: 18px 0 0;
         color: var(--muted);
         font-size: 18px;
         line-height: 1.55;
       }
 
-      .heroActions {
+      .heroActions,
+      .cardActions,
+      .localLinkRow {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
+      }
+
+      .heroActions {
         margin-top: 24px;
       }
 
-      .button {
+      .button,
+      .copyButton {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -110,6 +111,7 @@
         color: var(--ink);
         font-weight: 800;
         text-decoration: none;
+        cursor: pointer;
       }
 
       .button.primary {
@@ -120,48 +122,6 @@
 
       .button.primary:hover {
         background: var(--teal-dark);
-      }
-
-      .panel {
-        padding: 20px;
-      }
-
-      .panel h2,
-      .section h2,
-      .step h3,
-      .docLink h3 {
-        margin: 0;
-        line-height: 1.25;
-      }
-
-      .panel p,
-      .step p,
-      .docLink p {
-        margin: 8px 0 0;
-        color: var(--muted);
-        line-height: 1.5;
-      }
-
-      .statusList {
-        display: grid;
-        gap: 10px;
-        margin-top: 16px;
-      }
-
-      .statusItem {
-        display: grid;
-        grid-template-columns: 108px minmax(0, 1fr);
-        gap: 10px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .statusItem span {
-        color: var(--muted);
-      }
-
-      .statusItem strong {
-        overflow-wrap: anywhere;
       }
 
       .section {
@@ -176,52 +136,73 @@
         margin-bottom: 12px;
       }
 
-      .sectionTitle p {
-        max-width: 680px;
+      .sectionTitle h2,
+      .step h3,
+      .docLink h3 {
         margin: 0;
+        line-height: 1.25;
+      }
+
+      .sectionTitle p,
+      .step p,
+      .docLink p {
+        margin: 8px 0 0;
         color: var(--muted);
         line-height: 1.5;
       }
 
-      .steps {
+      .journey {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px;
       }
 
       .step {
+        display: grid;
+        gap: 12px;
+        min-height: 230px;
         padding: 16px;
       }
 
       .stepNumber {
         display: inline-grid;
         place-items: center;
-        width: 32px;
-        height: 32px;
-        margin-bottom: 12px;
+        width: 34px;
+        height: 34px;
         border-radius: 8px;
-        background: #eef7f4;
+        background: var(--green-soft);
         color: var(--teal-dark);
         font-weight: 900;
       }
 
-      code,
-      pre {
-        font-family:
-          "SFMono-Regular",
-          Consolas,
-          "Liberation Mono",
-          monospace;
+      .promptBox {
+        margin-top: 4px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fbfdfc;
+        color: var(--ink);
+        line-height: 1.45;
+        white-space: pre-wrap;
       }
 
-      pre {
-        margin: 12px 0 0;
-        overflow: auto;
-        padding: 12px;
+      .copyButton {
+        min-height: 40px;
+        width: 100%;
+      }
+
+      .localLink {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        width: 100%;
+        padding: 0 12px;
         border-radius: 8px;
         background: #10201d;
-        color: #f8fffd;
-        line-height: 1.45;
+        color: white;
+        font-weight: 800;
+        text-decoration: none;
       }
 
       .docsGrid {
@@ -247,7 +228,7 @@
         margin-bottom: 10px;
         padding: 4px 8px;
         border-radius: 999px;
-        background: #eef7f4;
+        background: var(--green-soft);
         color: var(--teal-dark);
         font-size: 12px;
         font-weight: 900;
@@ -257,8 +238,7 @@
       .callout {
         margin-top: 22px;
         padding: 16px;
-        border: 1px solid #fed7aa;
-        border-radius: 8px;
+        border-color: #fed7aa;
         background: #fff7ed;
       }
 
@@ -280,22 +260,24 @@
         line-height: 1.5;
       }
 
-      @media (max-width: 900px) {
-        .hero,
-        .steps,
-        .docsGrid {
-          grid-template-columns: 1fr;
+      @media (max-width: 1080px) {
+        .journey {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .heroMain {
-          padding: 22px;
+        .docsGrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 700px) {
         .page {
           width: min(100% - 20px, 1120px);
           padding-top: 12px;
+        }
+
+        .hero {
+          padding: 22px;
         }
 
         .heroActions,
@@ -304,12 +286,13 @@
           flex-direction: column;
         }
 
-        .button {
-          width: 100%;
+        .journey,
+        .docsGrid {
+          grid-template-columns: 1fr;
         }
 
-        .statusItem {
-          grid-template-columns: 1fr;
+        .button {
+          width: 100%;
         }
       }
     </style>
@@ -317,98 +300,112 @@
   <body>
     <main class="page">
       <section class="hero">
-        <div class="heroMain">
-          <p class="eyebrow">AI-портал финансовых продуктов</p>
-          <h1>Вход в проект для Лиды и новых участников команды</h1>
-          <p class="lead">
-            Здесь собраны ссылки на кликабельное демо, репозиторий, onboarding,
-            сценарии и рабочие документы. Проект публичный, но работает только
-            на обезличенных данных.
-          </p>
-          <div class="heroActions">
-            <a class="button primary" href="./">Открыть демо</a>
-            <a
-              class="button"
-              href="https://github.com/aburilov75/employee-finance-ai-portal"
-              >Открыть GitHub</a
-            >
-            <a
-              class="button"
-              href="https://github.com/aburilov75/employee-finance-ai-portal/blob/main/docs/onboarding.md"
-              >Onboarding</a
-            >
-          </div>
+        <p class="eyebrow">AI-портал финансовых продуктов</p>
+        <h1>Вход в проект без командной строки</h1>
+        <p class="lead">
+          Эта страница для Лиды и новых участников команды. Сначала можно просто
+          посмотреть демо. Если хочется менять прототип, установите Codex и
+          вставьте готовый запрос: Codex сам проведет по onboarding и поможет
+          запустить локальный образ.
+        </p>
+        <div class="heroActions">
+          <a class="button primary" href="./">Посмотреть демо</a>
+          <a class="button" href="https://developers.openai.com/codex/quickstart"
+            >Установить Codex</a
+          >
+          <a
+            class="button"
+            href="https://github.com/aburilov75/employee-finance-ai-portal/blob/main/docs/onboarding.md"
+            >Открыть onboarding</a
+          >
         </div>
-
-        <aside class="panel">
-          <h2>Коротко о проекте</h2>
-          <p>
-            MVP помогает сотруднику подобрать финансовые продукты холдинга:
-            накопить, занять, застраховать или разобраться с пенсией.
-          </p>
-          <div class="statusList">
-            <div class="statusItem">
-              <span>Демо</span>
-              <strong>GitHub Pages</strong>
-            </div>
-            <div class="statusItem">
-              <span>Разработка</span>
-              <strong>Codex App + localhost</strong>
-            </div>
-            <div class="statusItem">
-              <span>Версии</span>
-              <strong>GitHub commits</strong>
-            </div>
-            <div class="statusItem">
-              <span>Данные</span>
-              <strong>только обезличенные</strong>
-            </div>
-          </div>
-        </aside>
       </section>
 
       <section class="section">
         <div class="sectionTitle">
-          <h2>Как войти в работу</h2>
+          <h2>Пять шагов</h2>
           <p>
-            Для просмотра достаточно открыть демо. Для правок через Codex нужно
-            один раз скачать проект и запустить локальный preview.
+            Все технические действия можно попросить сделать Codex. Видимые
+            действия для человека: открыть ссылки, вставить запрос, посмотреть
+            результат.
           </p>
         </div>
 
-        <div class="steps">
+        <div class="journey">
           <article class="step">
             <span class="stepNumber">1</span>
             <h3>Посмотреть демо</h3>
             <p>
-              Откройте демо, выберите сценарий и проверьте, как AI-помощник
-              задает вопросы, показывает продукты и готовит мок-лид.
+              Откройте публичное демо и пройдите сценарии "Накопить", "Занять",
+              "Застраховать" или "Пенсия".
             </p>
-            <pre>https://aburilov75.github.io/employee-finance-ai-portal/</pre>
+            <div class="cardActions">
+              <a class="button primary" href="./">Открыть демо</a>
+            </div>
           </article>
 
           <article class="step">
             <span class="stepNumber">2</span>
-            <h3>Скачать проект</h3>
+            <h3>Установить Codex</h3>
             <p>
-              Если хотите менять прототип, клонируйте публичный репозиторий и
-              установите зависимости.
+              Codex нужен, чтобы писать пожелания обычным языком и тут же видеть
+              изменения в локальном образе.
             </p>
-            <pre>git clone https://github.com/aburilov75/employee-finance-ai-portal.git
-cd employee-finance-ai-portal
-npm install</pre>
+            <div class="cardActions">
+              <a class="button" href="https://developers.openai.com/codex/quickstart"
+                >Открыть установку</a
+              >
+            </div>
           </article>
 
           <article class="step">
             <span class="stepNumber">3</span>
-            <h3>Запустить локально</h3>
+            <h3>Вставить запрос в Codex</h3>
             <p>
-              Откройте папку проекта в Codex App, запустите dev server и
-              правьте прототип обычным языком.
+              Этот запрос просит Codex использовать публичный onboarding и
+              провести вас без командной строки.
             </p>
-            <pre>npm run dev -- --port 5173
+            <div class="promptBox" id="onboardingPrompt">Я Лида, владелец продукта MVP AI-портала.
 
-http://localhost:5173/</pre>
+Работаем только на обезличенных данных.
+
+Используй публичный onboarding:
+https://github.com/aburilov75/employee-finance-ai-portal/blob/main/docs/onboarding.md
+
+Проведи меня без командной строки: помоги открыть проект employee-finance-ai-portal, запустить локальный образ и дай ссылку, где я смогу его проверить.</div>
+            <button class="copyButton" type="button" data-copy="onboardingPrompt">
+              Скопировать запрос
+            </button>
+          </article>
+
+          <article class="step">
+            <span class="stepNumber">4</span>
+            <h3>Открыть локальный образ</h3>
+            <p>
+              Когда Codex запустит проект, локальный образ будет доступен по
+              этой ссылке на вашем компьютере.
+            </p>
+            <div class="localLinkRow">
+              <a class="localLink" href="http://localhost:5173/">localhost:5173</a>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="stepNumber">5</span>
+            <h3>Попросить первое изменение</h3>
+            <p>
+              Вставьте пример в Codex, дождитесь правки и обновите локальный
+              образ в браузере.
+            </p>
+            <div class="promptBox" id="changePrompt">В локальном образе открой сценарий "Занять на ремонт".
+
+Измени текст так, чтобы он не звучал как обещание одобрения кредита.
+AI должен быть навигатором, а финальные условия подтверждает банк.
+
+Покажи, что изменилось, и проверь, что проект собирается.</div>
+            <button class="copyButton" type="button" data-copy="changePrompt">
+              Скопировать пример
+            </button>
           </article>
         </div>
       </section>
@@ -417,8 +414,8 @@ http://localhost:5173/</pre>
         <div class="sectionTitle">
           <h2>Документы проекта</h2>
           <p>
-            Все Markdown-документы лежат в публичном репозитории и доступны по
-            ссылкам.
+            Если нужен контекст, все Markdown-документы доступны ссылками в
+            публичном репозитории.
           </p>
         </div>
 
@@ -429,7 +426,7 @@ http://localhost:5173/</pre>
           >
             <span class="tag">Start</span>
             <h3>Onboarding</h3>
-            <p>Как Лиде и новым участникам войти в проект, запустить MVP и работать через Codex.</p>
+            <p>Как войти в проект, запустить MVP и работать через Codex.</p>
           </a>
 
           <a
@@ -447,7 +444,7 @@ http://localhost:5173/</pre>
           >
             <span class="tag">Demo</span>
             <h3>Демо-сценарии</h3>
-            <p>Сценарии для приемки: накопить, занять, застраховать, пенсия и руководительский путь.</p>
+            <p>Сценарии для проверки: накопить, занять, застраховать, пенсия.</p>
           </a>
 
           <a
@@ -456,7 +453,7 @@ http://localhost:5173/</pre>
           >
             <span class="tag">Team</span>
             <h3>Совместная работа</h3>
-            <p>Как связаны GitHub, Codex, ChatGPT, локальный preview и уведомления команды.</p>
+            <p>Как связаны GitHub, Codex, ChatGPT, локальный preview и уведомления.</p>
           </a>
 
           <a
@@ -489,10 +486,25 @@ http://localhost:5173/</pre>
       </section>
 
       <footer class="footer">
-        Если вы только присоединились к проекту, начните с onboarding, затем
-        откройте демо и пройдите первый учебный сценарий через Codex App.
+        Если что-то непонятно, начните с шага 3: вставьте запрос в Codex и
+        попросите вести вас без командной строки.
       </footer>
     </main>
+
+    <script>
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const target = document.getElementById(button.dataset.copy);
+          if (!target) return;
+
+          await navigator.clipboard.writeText(target.textContent.trim());
+          const previous = button.textContent;
+          button.textContent = "Скопировано";
+          window.setTimeout(() => {
+            button.textContent = previous;
+          }, 1600);
+        });
+      });
+    </script>
   </body>
 </html>
-
