@@ -264,6 +264,22 @@ button {
 
 .askBox {
   padding: 16px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+  scroll-margin-top: 10px;
+}
+
+.askBox.queryJustFilled {
+  border-color: var(--teal);
+  background: #f0fdfa;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.13);
+}
+
+.askBox.queryJustFilled textarea {
+  border-color: var(--teal);
+  background: #ffffff;
 }
 
 .askBox label {

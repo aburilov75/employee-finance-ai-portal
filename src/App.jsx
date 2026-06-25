@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Banknote,
@@ -400,6 +400,7 @@ function comparisonRows(products) {
 }
 
 function App() {
+  const askBoxRef = useRef(null);
   const [role, setRole] = useState("employee");
   const [query, setQuery] = useState("");
   const [selectedDomain, setSelectedDomain] = useState(null);
@@ -408,6 +409,7 @@ function App() {
   const [compareOpen, setCompareOpen] = useState(false);
   const [leadDraft, setLeadDraft] = useState(null);
   const [leadSent, setLeadSent] = useState(null);
+  const [queryJustFilled, setQueryJustFilled] = useState(false);
   const [events, setEvents] = useState([]);
 
   const productsByDomain = useMemo(() => {
@@ -417,7 +419,20 @@ function App() {
     }));
   }, []);
 
-  const startSession = ({ text = query, forcedDomain = selectedDomain, nextRole = role }) => {
+  const revealQuery = () => {
+    setQueryJustFilled(true);
+    window.setTimeout(() => setQueryJustFilled(false), 1200);
+    window.requestAnimationFrame(() => {
+      askBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
+  const startSession = ({
+    text = query,
+    forcedDomain = selectedDomain,
+    nextRole = role,
+    reveal = false
+  }) => {
     const nextSession = createSession({ query: text, forcedDomain, role: nextRole });
     setSession(nextSession);
     setQuery(text);
@@ -433,6 +448,7 @@ function App() {
       },
       ...current
     ]);
+    if (reveal) revealQuery();
   };
 
   const handleSubmit = (event) => {
@@ -442,22 +458,23 @@ function App() {
   };
 
   const handleDomainClick = (domain) => {
+    const starterText = DOMAIN_CONFIG[domain].placeholder;
     setSelectedDomain(domain);
-    setQuery("");
-    startSession({ text: "", forcedDomain: domain });
+    setQuery(starterText);
+    startSession({ text: starterText, forcedDomain: domain, reveal: true });
   };
 
   const handleDemo = (scenario) => {
     setRole(scenario.role);
     setQuery(scenario.query);
     setSelectedDomain(null);
-    startSession({ text: scenario.query, forcedDomain: null, nextRole: scenario.role });
+    startSession({ text: scenario.query, forcedDomain: null, nextRole: scenario.role, reveal: true });
   };
 
   const handleQuickAnswer = (answer) => {
     if (!session) return;
     const nextText = `${session.query || DOMAIN_CONFIG[session.domain]?.placeholder || ""} ${answer}`.trim();
-    startSession({ text: nextText, forcedDomain: session.domain, nextRole: role });
+    startSession({ text: nextText, forcedDomain: session.domain, nextRole: role, reveal: true });
   };
 
   const openLead = (product) => {
@@ -585,7 +602,11 @@ function App() {
         </aside>
 
         <section className="mainPanel">
-          <form className="askBox" onSubmit={handleSubmit}>
+          <form
+            className={`askBox ${queryJustFilled ? "queryJustFilled" : ""}`}
+            ref={askBoxRef}
+            onSubmit={handleSubmit}
+          >
             <label htmlFor="main-query">Что вы хотите сделать с деньгами?</label>
             <div className="inputRow">
               <textarea
