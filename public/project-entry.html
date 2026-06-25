@@ -153,15 +153,20 @@
 
       .journey {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
 
       .step {
         display: grid;
         gap: 12px;
-        min-height: 230px;
+        min-height: 220px;
         padding: 16px;
+      }
+
+      .step.featured {
+        grid-column: 1 / -1;
+        min-height: 0;
       }
 
       .stepNumber {
@@ -261,10 +266,6 @@
       }
 
       @media (max-width: 1080px) {
-        .journey {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
         .docsGrid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -358,7 +359,7 @@
             </div>
           </article>
 
-          <article class="step">
+          <article class="step featured">
             <span class="stepNumber">3</span>
             <h3>Вставить запрос в Codex</h3>
             <p>
