@@ -1,0 +1,48 @@
+name: Замечание по демо
+description: Для обратной связи владельца продукта после самостоятельного клика прототипа.
+title: "[Demo feedback]: "
+labels: ["demo-feedback", "product-owner"]
+body:
+  - type: textarea
+    id: where
+    attributes:
+      label: Где в прототипе
+      description: Укажите домен, демо-сценарий, экран или карточку продукта.
+      placeholder: Например, сценарий "Занять на ремонт", карточка потребительского кредита.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что не так
+      description: Что выглядит непонятно, рискованно или не соответствует ожиданию?
+      placeholder: Например, текст выглядит как обещание одобрения кредита.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Как должно быть
+      description: Опишите ожидаемое поведение простым языком.
+      placeholder: Нужно подчеркнуть, что это предварительная навигация, а финальные условия подтверждает банк.
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Приоритет
+      options:
+        - Высокий
+        - Средний
+        - Низкий
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерий приемки
+      description: Как понять, что замечание исправлено?
+      placeholder: В сценарии больше нет обещания одобрения, есть дисклеймер про финальные условия банка.
+    validations:
+      required: true
+

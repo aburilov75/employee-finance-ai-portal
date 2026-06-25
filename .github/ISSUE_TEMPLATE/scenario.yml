@@ -1,0 +1,56 @@
+name: Новый сценарий
+description: Для описания нового пользовательского сценария MVP.
+title: "[Scenario]: "
+labels: ["scenario", "product-owner"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Домен
+      options:
+        - Накопить
+        - Занять
+        - Застраховать
+        - Пенсия
+        - Руководительский сценарий
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: user_request
+    attributes:
+      label: Запрос пользователя
+      description: Как сотрудник или руководитель сформулирует ситуацию?
+      placeholder: Хочу накопить 500 000 руб. за год, но деньги могут понадобиться раньше.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение AI
+      description: Какие вопросы AI задает, что показывает и какой следующий шаг предлагает?
+    validations:
+      required: true
+  - type: textarea
+    id: products
+    attributes:
+      label: Продукты или типы продуктов
+      description: Какие продукты должны участвовать в сценарии?
+      placeholder: Вклад, накопительный счет.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приемки
+      placeholder: Дано / Когда / Тогда
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Дополнительные заметки
+      description: Риски, формулировки, ограничения, вопросы к ИТ.
+    validations:
+      required: false
+
